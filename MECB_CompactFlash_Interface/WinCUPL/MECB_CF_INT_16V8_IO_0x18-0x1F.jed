@@ -1,0 +1,23 @@
+
+CUPL(WM)        5.0a  Serial# MW-10400000
+Device          g16v8s  Library DLIB-h-40-9
+Created         Wed Nov 11 18:47:33 2026
+Name            MECB_CF_INT.pld
+Partno          U1
+Revision        01
+Date            11/2026
+Designer        Greg
+Company         Digicool Things
+Assembly        None
+Location        None
+*QP20 
+*QF2194 
+*G0 
+*F0 
+*L01280 01011010101111111111111110111111
+*L02048 00000000010101010011000100000000
+*L02112 00000000111110111111111111111111
+*L02144 11111111111111111111111111111111
+*L02176 111111111111111110
+*C0D61
+*79BF

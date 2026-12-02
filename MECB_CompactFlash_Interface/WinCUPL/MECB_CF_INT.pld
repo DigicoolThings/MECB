@@ -1,0 +1,58 @@
+Name       MECB_CF_INT.pld;
+Partno     U1;
+Date       11/2026;
+Revision   01;
+Designer   Greg;
+Company    Digicool Things;
+Assembly   None;
+Location   None;
+Device     G16V8S;
+
+/****************************************************************/
+/*                                                              */
+/* Note: For an ATF16V8 in Simple Mode pins 15 and 16           */
+/*  (center macrocells) are permanently configured as           */
+/*  combinatorial outputs.                                      */   
+/*                                                              */
+/****************************************************************/
+
+/*
+ *
+ * Inputs: Inputs were assigned based on the ECB bus pin sequence (for ease of PCB routing).
+ * Active low pins are inverted at the pin so all signals can be consistently treated as positive logic.
+ *
+ */
+
+Pin 9  = clk;
+Pin 8  = !iorq;
+Pin 11 = !mreq;
+Pin 6  = !rd; 
+Pin 17 = !wr;
+
+Pin [13, 5, 12, 7, 18] = [a15..a11];
+Pin [19, 4, 3, 2, 1] = [a7..a3];
+field mem_addr = [a15..a11];
+field io_addr = [a7..a3];
+
+/*
+ *
+ * Outputs: Define outputs
+ * Active low pins are inverted at the pin so all signals can be consistently treated as positive logic.
+ *
+ */
+
+Pin 14 = !cf_cs;
+
+/*
+ * Memory Map options follow (un-comment only one!)
+ */
+
+/*
+ *
+ * Logic: CompactFlash Interface PLD - I/O Address Allocations
+ *
+ * cf_cs : iorq asserted for I/O address range 0x18 - 0x1F
+ *
+ */
+
+cf_cs = iorq & io_addr:[18..1F];
